@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LootDeals: Buscador en tiempo real de ofertas de videojuegos en PC con asistente virtual y lista de deseos.">
+  <title>LootDeals | Ofertas, Wishlist y Asistente Gamer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body class="dark-mode">
+  <header class="site-header">
+    <div class="header-brand">
+      <img src="./assets/logo.svg" alt="Logotipo de LootDeals" width="44" height="44">
+      <div>
+        <h1>LootDeals</h1>
+        <span class="subtitle-badge">Rastreador de ofertas</span>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS DE NAVEGACIÓN -->
+    <nav aria-label="Pestañas principales" class="main-nav" role="tablist">
+      <ul>
+        <li>
+          <button type="button" role="tab" class="tab-btn active" data-tab="tab-ofertas" aria-selected="true">
+            🔥 Ofertas
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" class="tab-btn" data-tab="tab-favoritos" aria-selected="false">
+            ❤️ Favoritos (<span id="fav-count">0</span>)
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" class="tab-btn" data-tab="tab-comunidad" aria-selected="false">
+            💬 Comunidad
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" id="btn-theme" class="btn-control" aria-label="Cambiar entre modo oscuro y claro">
+        ☀️ Claro
+      </button>
+      <button type="button" id="btn-font" class="btn-control" aria-label="Aumentar o restablecer tamaño de letra">
+        A+
+      </button>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <!-- =====================================
+         PESTAÑA 1: CATÁLOGO DE OFERTAS
+         ===================================== -->
+    <section id="tab-ofertas" class="tab-panel card-section active" role="tabpanel" aria-labelledby="titulo-ofertas">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-ofertas">Ofertas Destacadas en PC</h2>
+          <p>Precios reales conectados a CheapShark API. Guarda tus favoritos o filtra por presupuesto.</p>
+        </div>
+        <button type="button" id="btn-toggle-filters" class="btn-secondary" aria-expanded="true" aria-controls="panel-filtros">
+          Ocultar Filtros
+        </button>
+      </div>
+
+      <div id="panel-filtros" class="filters-panel">
+        <div class="filter-group">
+          <label for="search-input">Buscar juego:</label>
+          <input type="search" id="search-input" placeholder="Ej. Batman, Witcher, Lego...">
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-price">Precio máximo:</label>
+          <select id="filter-price">
+             <option value="all">Todos los precios</option>
+              <option value="5">Menos de 5 €</option>
+            <option value="10">Menos de 10 €</option>
+             <option value="20">Menos de 20 €</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-deals">Ordenar por:</label>
+          <select id="sort-deals">
+            <option value="default">Relevancia</option>
+            <option value="price-asc">Precio: más barato primero</option>
+            <option value="savings-desc">Mayor % de descuento</option>
+            <option value="rating-desc">Mejor nota en Steam</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Estado de carga o error de la API -->
+      <div id="status-message" class="status-box" role="status" aria-live="polite">
+        Cargando ofertas de juegos...
+      </div>
+
+      <!-- Rejilla de tarjetas generada por JS -->
+      <div id="games-grid" class="games-grid"></div>
+    </section>
+
+    <!-- =====================================
+         PESTAÑA 2: FAVORITOS Y TABLA TIENDAS
+         ===================================== -->
+    <section id="tab-favoritos" class="tab-panel card-section" role="tabpanel" aria-labelledby="titulo-favoritos" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-favoritos">Mi Lista de Deseos (Wishlist)</h2>
+          <p>Aquí se guardan los juegos que marques con ❤️ para vigilar su precio.</p>
+        </div>
+        <div id="wishlist-summary" class="summary-pill">Ahorro potencial: 0.00 $</div>
+      </div>
+
+      <div id="favorites-grid" class="games-grid"></div>
+
+      <hr class="divider">
+
+      <h3>Comparativa de Tiendas Digitales PC</h3>
+      <p>Guía rápida sobre formatos y políticas de devolución antes de comprar tu clave.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Plataforma</th>
+              <th scope="col">Formato de Entrega</th>
+              <th scope="col">Política de Reembolso</th>
+              <th scope="col">Ventaja Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Steam</td>
+              <td>Activación directa en cuenta</td>
+              <td>14 días / menos de 2h jugadas</td>
+              <td>Mayor catálogo y soporte Workshop</td>
+            </tr>
+            <tr>
+              <td>GOG.com</td>
+              <td>Instalador libre de DRM</td>
+              <td>30 días sin límite de horas</td>
+              <td>Juegos clásicos 100% tuyos sin conexión</td>
+            </tr>
+            <tr>
+              <td>Epic Games Store</td>
+              <td>Activación directa en cuenta</td>
+              <td>14 días / menos de 2h jugadas</td>
+              <td>Regala juegos gratis todas las semanas</td>
+            </tr>
+            <tr>
+              <td>Humble Store</td>
+              <td>Clave oficial (Steam / GOG)</td>
+              <td>Hasta 60 días (sin revelar clave)</td>
+              <td>Packs benéficos a precios muy bajos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================
+         PESTAÑA 3: FORMULARIO COMUNIDAD
+         ===================================== -->
+    <section id="tab-comunidad" class="tab-panel card-section" role="tabpanel" aria-labelledby="titulo-comunidad" hidden>
+      <h2 id="titulo-comunidad">Publicar una Oferta de la Comunidad</h2>
+      <p>¿Has encontrado un chollo o un juego gratis temporalmente? Compártelo con otros jugadores.</p>
+
+      <form id="deal-form" class="community-form">
+        <div class="form-field">
+          <label for="user-nick">Tu Nickname *</label>
+          <input type="text" id="user-nick" name="userNick" required minlength="2" placeholder="Ej. PlayerOne99">
+        </div>
+
+        <div class="form-field">
+          <label for="game-title">Título del videojuego *</label>
+          <input type="text" id="game-title" name="gameTitle" required minlength="2" placeholder="Ej. Hollow Knight">
+        </div>
+
+        <div class="form-field">
+          <label for="game-store">Tienda de la oferta *</label>
+          <select id="game-store" name="gameStore" required>
+            <option value="">-- Selecciona una tienda --</option>
+            <option value="Steam">Steam</option>
+            <option value="Epic Games">Epic Games Store</option>
+            <option value="GOG">GOG.com</option>
+            <option value="Humble Bundle">Humble Bundle</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Enviar Oferta</button>
+      </form>
+
+      <div id="form-feedback" class="form-feedback" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- =====================================
+       CHATBOT FLOTANTE (LOOTBOT)
+       ===================================== -->
+  <aside class="chatbot-widget" aria-label="Asistente virtual de preguntas frecuentes">
+    <button type="button" id="chatbot-toggle" class="chatbot-fab" aria-expanded="false" aria-controls="chatbot-window">
+      🤖 LootBot
+    </button>
+
+    <div id="chatbot-window" class="chatbot-window hidden">
+      <div class="chatbot-header">
+        <span>🤖 Asistente LootBot</span>
+        <button type="button" id="chatbot-close" class="btn-close-chat" aria-label="Minimizar chat">✕</button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg bot">
+          ¡Hola gamer! 👋 Soy LootBot. Elige una pregunta rápida o escríbeme una duda sobre ofertas, tiendas o devoluciones.
+        </div>
+      </div>
+
+      <div class="quick-questions">
+        <button type="button" class="chip-btn" data-q="barato">🔥 ¿Qué juego barato me recomiendas?</button>
+        <button type="button" class="chip-btn" data-q="tiendas">🛡️ ¿Son tiendas oficiales?</button>
+        <button type="button" class="chip-btn" data-q="reembolso">💸 ¿Puedo devolver un juego?</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <label for="chat-input" class="sr-only">Escribe tu pregunta</label>
+        <input type="text" id="chat-input" placeholder="Escribe aquí..." autocomplete="off">
+        <button type="submit" class="btn-primary">Enviar</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>LootDeals © 2026 — Proyecto M04 Lenguajes de Marcas. Datos en tiempo real vía CheapShark API.</p>
+  </footer>
+</body>
+</html>
