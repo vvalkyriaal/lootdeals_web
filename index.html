@@ -18,7 +18,7 @@
       <img src="./assets/logo.svg" alt="Logotipo de LootDeals" width="44" height="44">
       <div>
         <h1>LootDeals</h1>
-        <span class="subtitle-badge">Rastreador de ofertas</span>
+        <span class="subtitle-badge" data-i18n="subtitle_badge">Rastreador de ofertas</span>
       </div>
     </div>
 
@@ -27,23 +27,24 @@
       <ul>
         <li>
           <button type="button" role="tab" class="tab-btn active" data-tab="tab-ofertas" aria-selected="true">
-            🔥 Ofertas
+           🔥 <span data-i18n="tab_deals">Ofertas</span>
           </button>
         </li>
         <li>
           <button type="button" role="tab" class="tab-btn" data-tab="tab-favoritos" aria-selected="false">
-            ❤️ Favoritos (<span id="fav-count">0</span>)
+           💗 <span data-i18n="tab_wishlist">Favoritos</span> (<span id="fav-count">0</span>)
           </button>
         </li>
         <li>
           <button type="button" role="tab" class="tab-btn" data-tab="tab-comunidad" aria-selected="false">
-            💬 Comunidad
+          💬 <span data-i18n="tab_community">Comunidad</span>
           </button>
         </li>
       </ul>
     </nav>
 
     <div class="header-controls">
+      <button type="button" id="btn-lang" class="btn-control" aria-label="Cambiar idioma del sitio">EN</button>
       <button type="button" id="btn-theme" class="btn-control" aria-label="Cambiar entre modo oscuro y claro">
         ☀️ Claro
       </button>
@@ -60,43 +61,43 @@
     <section id="tab-ofertas" class="tab-panel card-section active" role="tabpanel" aria-labelledby="titulo-ofertas">
       <div class="section-header">
         <div>
-          <h2 id="titulo-ofertas">Ofertas Destacadas en PC</h2>
-          <p>Precios reales conectados a CheapShark API. Guarda tus favoritos o filtra por presupuesto.</p>
+          <h2 id="titulo-ofertas" data-i18n="deals_heading">Ofertas Destacadas en PC</h2>
+          <p data-i18n="deals_desc">Precios reales conectados a CheapShark API. Guarda tus favoritos o filtra por presupuesto.</p>
         </div>
-        <button type="button" id="btn-toggle-filters" class="btn-secondary" aria-expanded="true" aria-controls="panel-filtros">
+        <button type="button" id="btn-toggle-filters" class="btn-secondary" aria-expanded="true" aria-controls="panel-filtros" data-i18n="btn_hide_filters">
           Ocultar Filtros
         </button>
       </div>
 
       <div id="panel-filtros" class="filters-panel">
         <div class="filter-group">
-          <label for="search-input">Buscar juego:</label>
-          <input type="search" id="search-input" placeholder="Ej. Batman, Witcher, Lego...">
+          <label for="search-input" data-i18n="label_search">Buscar juego:</label>
+          <input type="search" id="search-input" placeholder="Ej. Batman, Witcher, Lego..." data-i18n-placeholder="search_placeholder">
         </div>
 
         <div class="filter-group">
-          <label for="filter-price">Precio máximo:</label>
+          <label for="filter-price" data-i18n="label_max_price">Precio máximo:</label>
           <select id="filter-price">
-             <option value="all">Todos los precios</option>
-              <option value="5">Menos de 5 €</option>
-            <option value="10">Menos de 10 €</option>
-             <option value="20">Menos de 20 €</option>
+             <option value="all" data-i18n="price_all">Todos los precios</option>
+              <option value="5" data-i18n="price_5">Menos de 5 €</option>
+              <option value="10" data-i18n="price_10">Menos de 10 €</option>
+             <option value="20" data-i18n="price_20">Menos de 20 €</option>
           </select>
         </div>
 
         <div class="filter-group">
-          <label for="sort-deals">Ordenar por:</label>
+          <label for="sort-deals" data-i18n="label_sort">Ordenar por:</label>
           <select id="sort-deals">
-            <option value="default">Relevancia</option>
-            <option value="price-asc">Precio: más barato primero</option>
-            <option value="savings-desc">Mayor % de descuento</option>
-            <option value="rating-desc">Mejor nota en Steam</option>
+            <option value="default" data-i18n="sort_default">Relevancia</option>
+            <option value="price-asc" data-i18n="sort_price_asc">Precio: más barato primero</option>
+            <option value="savings-desc" data-i18n="sort_savings_desc">Mayor % de descuento</option>
+            <option value="rating-desc" data-i18n="sort_rating_desc">Mejor nota en Steam</option>
           </select>
         </div>
       </div>
 
       <!-- Estado de carga o error de la API -->
-      <div id="status-message" class="status-box" role="status" aria-live="polite">
+      <div id="status-message" class="status-box" role="status" aria-live="polite" data-i18n="loading_deals">
         Cargando ofertas de juegos...
       </div>
 
@@ -110,53 +111,53 @@
     <section id="tab-favoritos" class="tab-panel card-section" role="tabpanel" aria-labelledby="titulo-favoritos" hidden>
       <div class="section-header">
         <div>
-          <h2 id="titulo-favoritos">Mi Lista de Deseos (Wishlist)</h2>
-          <p>Aquí se guardan los juegos que marques con ❤️ para vigilar su precio.</p>
+          <h2 id="titulo-favoritos" data-i18n="wishlist_heading">Mi Lista de Deseos (Wishlist)</h2>
+          <p data-i18n="wishlist_desc">Aquí se guardan los juegos que marques con 💗 para vigilar su precio.</p>
         </div>
-        <div id="wishlist-summary" class="summary-pill">Ahorro potencial: 0.00 $</div>
+       <div id="wishlist-summary" class="summary-pill"><span data-i18n="potential_savings">Ahorro potencial</span>: 0.00 €</div>
       </div>
 
       <div id="favorites-grid" class="games-grid"></div>
 
       <hr class="divider">
 
-      <h3>Comparativa de Tiendas Digitales PC</h3>
+      <h3 data-i18n="stores_heading">Comparativa de Tiendas Digitales PC</h3>
       <p>Guía rápida sobre formatos y políticas de devolución antes de comprar tu clave.</p>
 
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th scope="col">Plataforma</th>
-              <th scope="col">Formato de Entrega</th>
-              <th scope="col">Política de Reembolso</th>
-              <th scope="col">Ventaja Principal</th>
+              <th scope="col" data-i18n="th_platform">Plataforma</th>
+              <th scope="col" data-i18n="th_format">Formato de Entrega</th>
+              <th scope="col" data-i18n="th_refund">Política de Reembolso</th>
+              <th scope="col" data-i18n="th_advantage">Ventaja Principal</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Steam</td>
-              <td>Activación directa en cuenta</td>
-              <td>14 días / menos de 2h jugadas</td>
-              <td>Mayor catálogo y soporte Workshop</td>
+              <td data-i18n="fmt_direct">Activación directa en cuenta</td>
+              <td data-i18n="ref_14_2h">14 días / menos de 2h jugadas</td>
+              <td data-i18n="adv_steam">Mayor catálogo y soporte Workshop</td>
             </tr>
             <tr>
               <td>GOG.com</td>
-              <td>Instalador libre de DRM</td>
-              <td>30 días sin límite de horas</td>
-              <td>Juegos clásicos 100% tuyos sin conexión</td>
+              <td data-i18n="fmt_drm_free">Instalador libre de DRM</td>
+              <td data-i18n="ref_30_days">30 días sin límite de horas</td>
+              <td data-i18n="adv_gog">Juegos clásicos 100% tuyos sin conexión</td>
             </tr>
             <tr>
               <td>Epic Games Store</td>
-              <td>Activación directa en cuenta</td>
-              <td>14 días / menos de 2h jugadas</td>
-              <td>Regala juegos gratis todas las semanas</td>
+              <td data-i18n="fmt_direct">Activación directa en cuenta</td>
+             <td data-i18n="ref_14_2h">14 días / menos de 2h jugadas</td>
+              <td data-i18n="adv_epic">Regala juegos gratis todas las semanas</td>
             </tr>
             <tr>
               <td>Humble Store</td>
-              <td>Clave oficial (Steam / GOG)</td>
-              <td>Hasta 60 días (sin revelar clave)</td>
-              <td>Packs benéficos a precios muy bajos</td>
+              <td data-i18n="fmt_key">Clave oficial (Steam / GOG)</td>
+              <td data-i18n="ref_60_days">Hasta 60 días (sin revelar clave)</td>
+              <td data-i18n="adv_humble">Packs benéficos a precios muy bajos</td>
             </tr>
           </tbody>
         </table>
@@ -167,24 +168,24 @@
          PESTAÑA 3: FORMULARIO COMUNIDAD
          ===================================== -->
     <section id="tab-comunidad" class="tab-panel card-section" role="tabpanel" aria-labelledby="titulo-comunidad" hidden>
-      <h2 id="titulo-comunidad">Publicar una Oferta de la Comunidad</h2>
-      <p>¿Has encontrado un chollo o un juego gratis temporalmente? Compártelo con otros jugadores.</p>
+      <h2 id="titulo-comunidad" data-i18n="community_heading">Publicar una Oferta de la Comunidad</h2>
+      <p data-i18n="community_desc">¿Has encontrado un chollo o un juego gratis temporalmente? Compártelo con otros jugadores.</p>
 
       <form id="deal-form" class="community-form">
         <div class="form-field">
-          <label for="user-nick">Tu Nickname *</label>
-          <input type="text" id="user-nick" name="userNick" required minlength="2" placeholder="Ej. PlayerOne99">
+          <label for="user-nick" data-i18n="label_nick">Tu Nickname *</label>
+          <input type="text" id="user-nick" name="userNick" required minlength="2" placeholder="Ej. PlayerOne99" data-i18n-placeholder="ph_nick">
         </div>
 
         <div class="form-field">
-          <label for="game-title">Título del videojuego *</label>
-          <input type="text" id="game-title" name="gameTitle" required minlength="2" placeholder="Ej. Hollow Knight">
+          <label for="game-title" data-i18n="label_game_title">Título del videojuego *</label>
+          <input type="text" id="game-title" name="gameTitle" required minlength="2" placeholder="Ej. Hollow Knight" data-i18n-placeholder="ph_game_title">
         </div>
 
         <div class="form-field">
-          <label for="game-store">Tienda de la oferta *</label>
+          <label for="game-store" data-i18n="label_game_store">Tienda de la oferta *</label>
           <select id="game-store" name="gameStore" required>
-            <option value="">-- Selecciona una tienda --</option>
+            <option value="" data-i18n="opt_select_store">-- Selecciona una tienda --</option>
             <option value="Steam">Steam</option>
             <option value="Epic Games">Epic Games Store</option>
             <option value="GOG">GOG.com</option>
