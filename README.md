@@ -19,7 +19,7 @@ Aplicación web interactiva desarrollada con **HTML5 semántico, CSS3 (Mobile-Fi
 | **Tipografía principal** | Elegir la tipografía para los títulos y encabezados. | **Poppins** (Google Fonts) — H1: `1.65rem` (26px), H2: `1.45rem` (23px), H3: `1.05rem` (17px). |
 | **Tipografía secundaria** | Elegir la tipografía para los textos de párrafo y cuerpo de contenido. | **Inter** (Google Fonts) — Párrafos: `1rem` (16px). |
 | **Repositorio GitHub** | Enlace URL del repositorio público en GitHub. | `https://github.com/vvalkyriaal/lootdeals-web` |
-| **Despliegue Vercel** | Enlace URL público de la aplicación operativa en Vercel. | `https://lootdeals-web.vercel.app` |
+| **Despliegue Vercel** | Enlace URL público de la aplicación operativa en Vercel. | `https://lootdealsweb.vercel.app/` |
 
 ---
 

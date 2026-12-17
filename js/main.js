@@ -310,5 +310,158 @@ dealForm.addEventListener('submit', (event) => {
   dealForm.reset();
 });
 
+/* === #5.2 Multi-idioma (ES / EN) === */
+const translations = {
+  es: {
+    subtitle_badge: "Rastreador de ofertas",
+    tab_deals: "Ofertas",
+    tab_wishlist: "Favoritos",
+    tab_community: "Comunidad",
+    deals_heading: "Ofertas Destacadas en PC",
+    deals_desc: "Precios reales conectados a CheapShark API. Guarda tus favoritos o filtra por presupuesto.",
+    btn_hide_filters: "Ocultar Filtros",
+    btn_show_filters: "Mostrar Filtros",
+    label_search: "Buscar juego:",
+    search_placeholder: "Ej. Batman, Witcher, Lego...",
+    label_max_price: "Precio máximo:",
+    price_all: "Todos los precios",
+    price_5: "Menos de 5 €",
+    price_10: "Menos de 10 €",
+    price_20: "Menos de 20 €",
+    label_sort: "Ordenar por:",
+    sort_default: "Relevancia",
+    sort_price_asc: "Precio: más barato primero",
+    sort_savings_desc: "Mayor % de descuento",
+    sort_rating_desc: "Mejor nota en Steam",
+    loading_deals: "Cargando ofertas de juegos...",
+    wishlist_heading: "Mi Lista de Deseos (Wishlist)",
+    wishlist_desc: "Aquí se guardan los juegos que marques con 💗 para vigilar su precio.",
+    potential_savings: "Ahorro potencial",
+    stores_heading: "Comparativa de Tiendas Digitales PC",
+    stores_desc: "Guía rápida sobre formatos y políticas de devolución antes de comprar tu clave.",
+    th_platform: "Plataforma",
+    th_format: "Formato de Entrega",
+    th_refund: "Política de Reembolso",
+    th_advantage: "Ventaja Principal",
+    fmt_direct: "Activación directa en cuenta",
+    fmt_drm_free: "Instalador libre de DRM",
+    fmt_key: "Clave oficial (Steam / GOG)",
+    ref_14_2h: "14 días / menos de 2h jugadas",
+    ref_30_days: "30 días sin límite de horas",
+    ref_60_days: "Hasta 60 días (sin revelar clave)",
+    adv_steam: "Mayor catálogo y soporte Workshop",
+    adv_gog: "Juegos clásicos 100% tuyos sin conexión",
+    adv_epic: "Regala juegos gratis todas las semanas",
+    adv_humble: "Packs benéficos a precios muy bajos",
+    community_heading: "Publicar una Oferta de la Comunidad",
+    community_desc: "¿Has encontrado un chollo o un juego gratis temporalmente? Compártelo con otros jugadores.",
+    label_nick: "Tu Nickname *",
+    ph_nick: "Ej. PlayerOne99",
+    label_game_title: "Título del videojuego *",
+    ph_game_title: "Ej. Hollow Knight",
+    label_game_store: "Tienda de la oferta *",
+    opt_select_store: "-- Selecciona una tienda --",
+    btn_lang: "EN",
+    no_results: "No se encontraron ofertas con esos filtros."
+  },
+  en: {
+    subtitle_badge: "Deal tracker",
+    tab_deals: "Deals",
+    tab_wishlist: "Wishlist",
+    tab_community: "Community",
+    deals_heading: "Featured PC Deals",
+    deals_desc: "Live prices powered by CheapShark API. Save favorites or filter by budget.",
+    btn_hide_filters: "Hide Filters",
+    btn_show_filters: "Show Filters",
+    label_search: "Search game:",
+    search_placeholder: "E.g. Batman, Witcher, Lego...",
+    label_max_price: "Max price:",
+    price_all: "All prices",
+    price_5: "Under €5",
+    price_10: "Under €10",
+    price_20: "Under €20",
+    label_sort: "Sort by:",
+    sort_default: "Relevance",
+    sort_price_asc: "Price: lowest first",
+    sort_savings_desc: "Highest % discount",
+    sort_rating_desc: "Best Steam rating",
+    loading_deals: "Loading game deals...",
+    wishlist_heading: "My Wishlist",
+    wishlist_desc: "Games you mark with 💗 are saved here to track their price.",
+    potential_savings: "Potential savings",
+    stores_heading: "PC Digital Stores Comparison",
+    stores_desc: "Quick guide on key formats and refund policies before buying.",
+    th_platform: "Platform",
+    th_format: "Delivery Format",
+    th_refund: "Refund Policy",
+    th_advantage: "Main Advantage",
+    fmt_direct: "Direct account activation",
+    fmt_drm_free: "DRM-free installer",
+    fmt_key: "Official key (Steam / GOG)",
+    ref_14_2h: "14 days / under 2h played",
+    ref_30_days: "30 days with no playtime limit",
+    ref_60_days: "Up to 60 days (unrevealed key)",
+    adv_steam: "Largest catalog and Workshop support",
+    adv_gog: "Classic games 100% yours offline",
+    adv_epic: "Free games every week",
+    adv_humble: "Charity bundles at very low prices",
+    community_heading: "Post a Community Deal",
+    community_desc: "Found a bargain or a temporary free game? Share it with other players.",
+    label_nick: "Your Nickname *",
+    ph_nick: "E.g. PlayerOne99",
+    label_game_title: "Game title *",
+    ph_game_title: "E.g. Hollow Knight",
+    label_game_store: "Deal store *",
+    opt_select_store: "-- Select a store --",
+    btn_lang: "ES",
+    no_results: "No deals found matching those filters."
+  }
+};
+
+let currentLang = localStorage.getItem("lootdeals_lang") || "es";
+
+function applyLanguage(lang) {
+  currentLang = lang === "en" ? "en" : "es";
+  localStorage.setItem("lootdeals_lang", currentLang);
+  document.documentElement.lang = currentLang;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[currentLang] && translations[currentLang][key] !== undefined) {
+      el.textContent = translations[currentLang][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (translations[currentLang] && translations[currentLang][key] !== undefined) {
+      el.setAttribute("placeholder", translations[currentLang][key]);
+    }
+  });
+
+  const btnLang = document.getElementById("btn-lang");
+  if (btnLang && translations[currentLang]) {
+    btnLang.textContent = translations[currentLang].btn_lang;
+  }
+}
+
+function initLanguageToggle() {
+  applyLanguage(currentLang);
+
+  const btnLang = document.getElementById("btn-lang");
+  if (btnLang && !btnLang.dataset.langBound) {
+    btnLang.dataset.langBound = "true";
+    btnLang.addEventListener("click", () => {
+      const nextLang = currentLang === "es" ? "en" : "es";
+      applyLanguage(nextLang);
+    });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initLanguageToggle);
+} else {
+  initLanguageToggle();
+}
 // Inicializar aplicación
 fetchGameDeals();

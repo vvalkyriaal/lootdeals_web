@@ -588,3 +588,31 @@ th {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* === #4.7 Gradiente en cabecera === */
+.site-header {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+}
+
+/* === #4.8 Elemento animado con @keyframes === */
+@keyframes pulseLoot {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.subtitle-badge,
+.badge-discount {
+  display: inline-block;
+  animation: pulseLoot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subtitle-badge,
+  .badge-discount {
+    animation: none;
+  }
+}
