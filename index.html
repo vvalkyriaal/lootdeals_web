@@ -26,7 +26,7 @@
     <nav aria-label="Pestañas principales" class="main-nav" role="tablist">
       <ul>
         <li>
-          <button type="button" role="tab" class="tab-btn active" data-tab="tab-ofertas" aria-selected="true">
+          <button type="button" id="tab-btn-ofertas" role="tab" class="tab-btn active" data-tab="tab-ofertas" aria-controls="tab-ofertas" aria-selected="true">
            🔥 <span data-i18n="tab_deals">Ofertas</span>
           </button>
         </li>
@@ -58,7 +58,7 @@
     <!-- =====================================
          PESTAÑA 1: CATÁLOGO DE OFERTAS
          ===================================== -->
-    <section id="tab-ofertas" class="tab-panel card-section active" role="tabpanel" aria-labelledby="titulo-ofertas">
+    <section id="tab-ofertas" class="tab-panel card-section active" role="tabpanel" aria-labelledby="tab-btn-ofertas">
       <div class="section-header">
         <div>
           <h2 id="titulo-ofertas" data-i18n="deals_heading">Ofertas Destacadas en PC</h2>
